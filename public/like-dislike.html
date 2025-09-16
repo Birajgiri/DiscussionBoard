@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Like/Dislike Page</title>
+  <style>
+    body { background: #f6f8fa; font-family: 'Segoe UI', Arial, sans-serif; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(60,60,120,0.10);
+      padding: 40px 32px 32px 32px;
+      min-width: 320px;
+      max-width: 90vw;
+      text-align: center;
+      margin: 60px auto;
+    }
+    .vote-row {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      background: #f6f8fa;
+      border-radius: 8px;
+      padding: 18px 0 8px 0;
+    }
+    .vote-row label { font-weight: 500; display: flex; align-items: center; gap: 4px; }
+    .vote-row span { font-weight: 700; min-width: 32px; text-align: center; font-size: 1.1em; color: #3f51b5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+  <!--Heading and voting UI for like/dislike demo page -->
+  <h1>React</h1>
+    <div class="vote-row">
+      <label><input type="button" id="likeBtn" value="Like"> Like</label>
+      <span id="count">0</span>
+      <label><input type="button" id="dislikeBtn" value="Dislike"> Dislike</label>
+    </div>
+  </div>
+  <script>
+    // Like/Dislike logic for unlimited voting, using localStorage
+    let count = parseInt(localStorage.getItem('likeDislikeCount') || '0', 10);
+    const countSpan = document.getElementById('count');
+    const likeBtn = document.getElementById('likeBtn');
+    const dislikeBtn = document.getElementById('dislikeBtn');
+    countSpan.textContent = count;
+    likeBtn.addEventListener('click', function() {
+      count++;
+      countSpan.textContent = count;
+      localStorage.setItem('likeDislikeCount', count);
+    });
+    dislikeBtn.addEventListener('click', function() {
+      count--;
+      countSpan.textContent = count;
+      localStorage.setItem('likeDislikeCount', count);
+    });
+  </script>
+</body>
+</html>
